@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Rubik:ital,wght@0,300..900;1,300..900&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <title> AI Comunity </title>
+</head>
+
+<body>
+  <div class="head">
+    <div class="container">
+      <header>
+        <div class="website-title">
+          <div class="pic">
+            <img src="imgs/Logo.png" alt="" />
+          </div>
+          <h1> مجتمع الذكاء </h1>
+        </div>
+        <div class="navigation">
+          <a href="index.html"> الرئيسية </a>
+          <a href="aboutus.html"> من نحن</a>
+          <a href="apps.html"> التطبيقات </a>
+          <a href="#"> اضافة تطبيق </a>
+        </div>
+      </header>
+    </div>
+  </div>
+  <div class="add_page">
+    <div class="container">
+      <h2>إضافة تطبيق جديد</h2>
+      <form id="appForm" onsubmit="return validateForm(event)">
+        <div class="form-group">
+          <label for="appName">اسم التطبيق (بالإنجليزية بدون مسافات)</label>
+          <input type="text" id="appName" name="appName" />
+          <span class="error" id="appNameError"></span>
+        </div>
+
+        <div class="form-group">
+          <label for="companyName">اسم الشركة المطورة (بالإنجليزية)</label>
+          <input type="text" id="companyName" name="companyName" />
+          <span class="error" id="companyNameError"></span>
+        </div>
+
+        <div class="form-group">
+          <label for="appType">نوع التطبيق</label>
+          <input type="text" id="appType" name="appType" />
+          <span class="error" id="appTypeError"></span>
+        </div>
+
+        <div class="form-group">
+          <label for="isFree">هل التطبيق مجاني؟</label>
+          <select id="isFree" name="isFree">
+            <option value="">اختر...</option>
+            <option value="yes">نعم</option>
+            <option value="no">لا</option>
+          </select>
+          <span class="error" id="isFreeError"></span>
+        </div>
+
+        <div class="form-group">
+          <label for="appDescription">وصف التطبيق</label>
+          <textarea id="appDescription" name="appDescription" rows="4"></textarea>
+          <span class="error" id="appDescriptionError"></span>
+        </div>
+
+        <div class="form-group">
+          <label for="logoUrl">رابط صورة اللوجو</label>
+          <input type="text" id="logoUrl" name="logoUrl" />
+          <span class="error" id="logoUrlError"></span>
+        </div>
+
+        <div class="form-group">
+          <label for="websiteUrl">رابط الموقع الإلكتروني</label>
+          <input type="text" id="websiteUrl" name="websiteUrl" />
+          <span class="error" id="websiteUrlError"></span>
+        </div>
+
+        <div class="form-buttons">
+          <button type="submit">إضافة التطبيق</button>
+          <button type="reset">إعادة تعيين</button>
+        </div>
+      </form>
+    </div>
+  </div>
+  <script>
+
+    function validateForm(event) {
+      event.preventDefault();
+
+      // clearing previous errors
+      document.querySelectorAll('.error').forEach(error => error.textContent = '');
+
+      //  checking for empty fields and validating inputs and append error if any
+      let appName = document.getElementById('appName').value.trim();
+      if (!appName) {
+        document.getElementById('appNameError').textContent = 'حقل اسم التطبيق مطلوب';
+        return false;
+      }
+
+      let companyName = document.getElementById('companyName').value.trim();
+      if (!companyName) {
+        document.getElementById('companyNameError').textContent = 'حقل اسم الشركة المطورة مطلوب';
+        return false;
+      }
+
+      let appType = document.getElementById('appType').value.trim();
+      if (!appType) {
+        document.getElementById('appTypeError').textContent = 'حقل نوع التطبيق مطلوب';
+        return false;
+      }
+
+      let isFree = document.getElementById('isFree').value;
+      if (!isFree) {
+        document.getElementById('isFreeError').textContent = 'يرجى اختيار حالة المجانية';
+        return false;
+      }
+
+      let appDescription = document.getElementById('appDescription').value.trim();
+      if (!appDescription) {
+        document.getElementById('appDescriptionError').textContent = 'حقل وصف التطبيق مطلوب';
+        return false;
+      }
+
+      let logoUrl = document.getElementById('logoUrl').value.trim();
+      if (!logoUrl) {
+        document.getElementById('logoUrlError').textContent = 'حقل رابط صورة اللوجو مطلوب';
+        return false;
+      }
+
+      let websiteUrl = document.getElementById('websiteUrl').value.trim();
+      if (!websiteUrl) {
+        document.getElementById('websiteUrlError').textContent = 'حقل رابط الموقع الإلكتروني مطلوب';
+        return false;
+      }
+
+      // checking for valid inputs of appName
+      if (!/^[A-Za-z]+$/.test(appName)) {
+        document.getElementById('appNameError').textContent = 'يجب أن يحتوي على أحرف إنجليزية فقط بدون مسافات';
+        return false;
+      }
+
+      // checking for valid inputs of  companyName
+      if (!/^[A-Za-z\s]+$/.test(companyName)) {
+        document.getElementById('companyNameError').textContent = 'يجب أن يحتوي على أحرف إنجليزية فقط';
+        return false;
+      }
+
+      // checking for valid inputs of  URL
+      try {
+        new URL(logoUrl);
+      } catch {
+        document.getElementById('logoUrlError').textContent = 'يرجى إدخال رابط صحيح';
+        return false;
+      }
+
+      try {
+        new URL(websiteUrl);
+      } catch {
+        document.getElementById('websiteUrlError').textContent = 'يرجى إدخال رابط صحيح';
+        return false;
+      }
+
+      // create object of this data
+      const appData = {
+        appName,
+        companyName,
+        appType,
+        isFree,
+        appDescription,
+        logoUrl,
+        websiteUrl
+      };
+
+      // create new array or get the current array from session storage
+      let apps = JSON.parse(sessionStorage.getItem('apps') || '[]');
+
+      // add the new app to array
+      apps.push(appData);
+      sessionStorage.setItem('apps', JSON.stringify(apps));
+      // clean the form
+      document.getElementById('appForm').reset();
+
+      // display success message
+      alert('تم إضافة التطبيق بنجاح!');
+      return false;
+    }
+  </script>
+</body>
+
+</html>
